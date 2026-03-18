@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Standard Deviation - Chor Police</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2c3e50);
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #00ffcc;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+td, th {
+    border: 1px solid white;
+    padding: 8px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #00ffcc;
+    color: black;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #00ccaa;
+}
+
+.hidden {
+    display: none;
+}
+
+.fade {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎭 Hostel Chor–Police Game</h1>
+
+<div class="card fade">
+<p>Every night in hostel, one <b>chor (thief)</b> runs and police tries to catch him.</p>
+<p>You recorded how far the chor runs (in meters) before getting caught:</p>
+<p><b>👉 Data: 10, 12, 14, 16, 18</b></p>
+</div>
+
+<div class="card fade">
+<h2>🧠 Step 1: Mean (Average distance)</h2>
+<p>Police want to know: “On average, chor kitna bhagta hai?”</p>
+<p><b>Mean = (10 + 12 + 14 + 16 + 18) / 5 = 14</b></p>
+<p>👉 So average running distance = <b>14 meters</b></p>
+</div>
+
+<div class="card fade">
+<h2>🤔 But problem kya hai?</h2>
+<p>Har din chor same distance nahi bhagta!</p>
+<ul>
+<li>Lazy chor → 10 meters 😴</li>
+<li>Ultra pro chor → 18 meters 🏃‍♂️💨</li>
+</ul>
+<p>👉 Police confused: “Consistency kya hai?”</p>
+</div>
+
+<div class="card fade">
+<h2>💥 Entry of Standard Deviation</h2>
+<p><b>Data kitna spread hai mean ke around</b></p>
+<ul>
+<li>Small SD → Consistent chor 😎</li>
+<li>Large SD → Unpredictable chor 😵</li>
+</ul>
+</div>
+
+<div class="card fade">
+<h2>🔢 Calculation</h2>
+
+<table>
+<tr>
+<th>Distance</th>
+<th>Difference from Mean</th>
+<th>Square</th>
+</tr>
+<tr><td>10</td><td>-4</td><td>16</td></tr>
+<tr><td>12</td><td>-2</td><td>4</td></tr>
+<tr><td>14</td><td>0</td><td>0</td></tr>
+<tr><td>16</td><td>+2</td><td>4</td></tr>
+<tr><td>18</td><td>+4</td><td>16</td></tr>
+</table>
+
+<p>Sum = 40</p>
+<p>Variance = 8</p>
+<p><b>Standard Deviation = √8 ≈ 2.83</b></p>
+
+</div>
+
+<div class="card fade">
+<h2>🎯 Final Meaning</h2>
+<p>👉 SD ≈ <b>2.83 meters</b></p>
+<p>Chor average 14 meter bhagta hai, but usually ±3 meter idhar-udhar hota hai</p>
+</div>
+
+<div class="card fade">
+<h2>😂 Real Hostel Understanding</h2>
+<ul>
+<li>SD small → Easy to catch 😎</li>
+<li>SD large → Police confused 💀</li>
+</ul>
+</div>
+
+<div class="card fade">
+<h2>🧠 Definition</h2>
+<p><b>Standard Deviation measures how much data varies from the mean</b></p>
+</div>
+
+<div class="card fade">
+<h2>💻 Python Code</h2>
+<pre>
+import math
+
+data = [10, 12, 14, 16, 18]
+
+mean = sum(data) / len(data)
+
+variance = sum((x - mean) ** 2 for x in data) / len(data)
+
+std_dev = math.sqrt(variance)
+
+print("Mean:", mean)
+print("Standard Deviation:", std_dev)
+</pre>
+</div>
+
+<div class="card fade">
+<h2>😈 Practice Problem</h2>
+<p>👉 Data: 5, 5, 5, 5, 5</p>
+<button onclick="showAnswer()">Show Answer</button>
+<p id="answer" class="hidden"><b>Answer: Standard Deviation = 0 😏</b></p>
+</div>
+
+</div>
+
+<script>
+function showAnswer() {
+    document.getElementById("answer").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
